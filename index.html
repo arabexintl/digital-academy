@@ -235,6 +235,23 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
 @keyframes ping{to{transform:scale(1.6);opacity:0}}
 .wa-float svg{width:32px;height:32px;fill:#fff}
 
+.tags .price{border-color:rgba(244,119,33,.5);color:#B4500B;font-weight:600;background:#FFF4EC}
+/* plans */
+.plans{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));align-items:stretch}
+.plan{position:relative;border-radius:22px;padding:28px 26px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(16,36,81,.06);display:flex;flex-direction:column;gap:10px;transition:transform .3s}
+.plan:hover{transform:translateY(-6px)}
+.plan.hot{border:2px solid var(--orange);box-shadow:0 20px 50px rgba(244,119,33,.18)}
+.plan .badge{position:absolute;top:-13px;left:24px;background:var(--orange);color:#0A1024;font:700 12px var(--mono);letter-spacing:1px;padding:5px 12px;border-radius:999px}
+.plan .k{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--cyan)}
+.plan h3{font-size:22px}
+.plan .amt{font:800 38px/1 var(--head);color:var(--text)}
+.plan .amt s{font:500 16px var(--body,Inter);color:var(--muted);margin-left:8px}
+.plan .amt small{font:500 14px Inter;color:var(--muted)}
+.plan ul{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px;color:#33415E}
+.plan li::before{content:"\2713";color:#1E9E68;font-weight:700;margin-right:8px}
+.plan .btn{margin-top:auto;justify-content:center}
+.fine{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-size:15px;color:var(--muted)}
+.fine b{color:var(--text)}
 /* free guides */
 .fg{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .fgc{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(16,36,81,.06);text-decoration:none;transition:transform .3s,box-shadow .3s}
@@ -284,7 +301,7 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
     </nav>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#modules">Courses</a><a href="free/">Free guides</a><a href="#who">Who it's for</a><a href="#how">How it works</a><a href="#register">Batches &amp; registration</a><a href="#faq">FAQ</a>
+    <a href="#modules">Courses</a><a href="free/">Free guides</a><a href="#who">Who it's for</a><a href="#how">How it works</a><a href="#fees">Fees &amp; plans</a><a href="#register">Batches &amp; registration</a><a href="#faq">FAQ</a>
   </div>
 </header>
 
@@ -341,27 +358,53 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
         <article class="card reveal"><div class="mod">MODULE_01 <i>BEGINNER</i></div>
           <div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
           <h3>Smartphone &amp; internet basics</h3><p>Settings, apps, Google search, email, DigiLocker and government portals, step by step.</p>
-          <div class="tags"><span>[NO. OF SESSIONS]</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Fix common phone settings yourself</li><li>Download documents from DigiLocker</li></ul><div class="bar"><b style="--w:40%"></b></div></article>
+          <div class="tags"><span>4 sessions · 8 hrs</span><span class="price">₹999</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Fix common phone settings yourself</li><li>Download documents from DigiLocker</li></ul><div class="bar"><b style="--w:40%"></b></div></article>
         <article class="card reveal d1"><div class="mod">MODULE_02 <i>BEGINNER</i></div>
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <h3>Online safety &amp; UPI</h3><p>Pay safely with UPI, protect your accounts, and spot scam calls, links and messages.</p>
-          <div class="tags"><span>[NO. OF SESSIONS]</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Send and receive UPI payments safely</li><li>Recognise a scam message before you click</li></ul><div class="bar"><b style="--w:55%"></b></div></article>
+          <div class="tags"><span>2 sessions · 4 hrs</span><span class="price">₹499</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Send and receive UPI payments safely</li><li>Recognise a scam message before you click</li></ul><div class="bar"><b style="--w:55%"></b></div></article>
         <article class="card reveal d2"><div class="mod">MODULE_03 <i>BEGINNER</i></div>
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></div>
           <h3>AI for daily life</h3><p>Use AI assistants in Malayalam and English for letters, studies, planning and work.</p>
-          <div class="tags"><span>[NO. OF SESSIONS]</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Ask an AI assistant for help in Malayalam</li><li>Draft a letter or plan in minutes</li></ul><div class="bar"><b style="--w:70%"></b></div></article>
+          <div class="tags"><span>4 sessions · 8 hrs</span><span class="price">₹1,499</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Ask an AI assistant for help in Malayalam</li><li>Draft a letter or plan in minutes</li></ul><div class="bar"><b style="--w:70%"></b></div></article>
         <article class="card reveal"><div class="mod">MODULE_04 <i>BEGINNER</i></div>
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></div>
           <h3>Digital tools for small business</h3><p>WhatsApp Business, Google Business Profile and simple Canva posters for your shop.</p>
-          <div class="tags"><span>[NO. OF SESSIONS]</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Put your shop on Google Maps</li><li>Design a WhatsApp poster in Canva</li></ul><div class="bar"><b style="--w:60%"></b></div></article>
+          <div class="tags"><span>5 sessions · 10 hrs</span><span class="price">₹2,499</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Put your shop on Google Maps</li><li>Design a WhatsApp poster in Canva</li></ul><div class="bar"><b style="--w:60%"></b></div></article>
         <article class="card reveal d1"><div class="mod">MODULE_05 <i>BEGINNER</i></div>
           <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></div>
           <h3>Office essentials</h3><p>Typing, documents, spreadsheets and PDFs: the everyday skills every job asks for.</p>
-          <div class="tags"><span>[NO. OF SESSIONS]</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Type, format and share a document</li><li>Make a simple sheet that adds up totals</li></ul><div class="bar"><b style="--w:50%"></b></div></article>
+          <div class="tags"><span>8 sessions · 16 hrs</span><span class="price">₹1,999</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Type, format and share a document</li><li>Make a simple sheet that adds up totals</li></ul><div class="bar"><b style="--w:50%"></b></div></article>
         <article class="card reveal d2"><div class="mod">MODULE_06 <i>BEGINNER</i></div>
           <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
           <h3>Freelancing starter</h3><p>How online work really works, building a simple profile and avoiding common traps.</p>
-          <div class="tags"><span>[NO. OF SESSIONS]</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Create a clear online work profile</li><li>Spot fake job and task offers</li></ul><div class="bar"><b style="--w:45%"></b></div></article>
+          <div class="tags"><span>4 sessions · 8 hrs</span><span class="price">₹1,999</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Create a clear online work profile</li><li>Spot fake job and task offers</li></ul><div class="bar"><b style="--w:45%"></b></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fees" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label reveal">Fees &amp; plans</span>
+        <h2 class="reveal d1">Simple fees. <span class="grad">Bigger savings</span> in bundles.</h2>
+        <p class="reveal d2">Single courses from ₹499. Try a ₹99 taster first, and the ₹99 comes off your course fee if you join within 7 days.</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal"><div class="k">START HERE</div><h3>Taster class</h3><div class="amt">₹99 <small>/ 90 min</small></div><ul><li>One useful skill in one Saturday</li><li>Meet the trainer, see the style</li><li>₹99 adjusted in your course fee</li></ul><a class="btn btn-ghost" data-wa href="#register">Book a taster</a></div>
+        <div class="plan hot reveal d1"><span class="badge">MOST POPULAR</span><div class="k">BUNDLE · 10 SESSIONS</div><h3>Digital Confidence</h3><div class="amt">₹2,499<s>₹2,997</s></div><ul><li>Smartphone &amp; internet basics</li><li>Online safety &amp; UPI</li><li>AI for daily life</li></ul><a class="btn btn-primary" href="#register">Reserve a seat</a></div>
+        <div class="plan reveal d2"><div class="k">BUNDLE · 11 SESSIONS</div><h3>Shop Owner Pack</h3><div class="amt">₹3,799<s>₹4,497</s></div><ul><li>Online safety &amp; UPI</li><li>AI for daily life</li><li>Digital tools for small business</li></ul><a class="btn btn-ghost" href="#register">Reserve a seat</a></div>
+        <div class="plan reveal d3"><div class="k">BUNDLE · 16 SESSIONS</div><h3>Career Starter</h3><div class="amt">₹4,499<s>₹5,497</s></div><ul><li>AI for daily life</li><li>Office essentials</li><li>Freelancing starter</li></ul><a class="btn btn-ghost" href="#register">Reserve a seat</a></div>
+      </div>
+      <div class="fine reveal">
+        <span><b>Launch offer:</b> 15% off the first batch</span>
+        <span><b>Students &amp; seniors:</b> 10% off</span>
+        <span><b>Come as 3+:</b> 10% off each</span>
+        <span><b>Online batches:</b> about 20% less</span>
+        <span>One discount at a time</span>
+      </div>
+      <div class="fine reveal" style="margin-top:14px">
+        <span><b>Schools, offices &amp; groups:</b> digital safety talks and AI workshops at your venue. <a href="https://wa.me/917994514263?text=Hi%2C%20I%20would%20like%20a%20workshop%20from%20Arabex%20Digital%20Academy%20for%20our%20group." target="_blank" rel="noopener" style="color:var(--cyan);font-weight:600">Ask for a quote</a></span>
       </div>
     </div>
   </section>
@@ -451,7 +494,7 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
         <div style="flex:1 1 420px;min-width:0">
           <span class="mono" style="font-size:13px;letter-spacing:3px;font-weight:600">// ENROLMENT OPEN</span>
           <h2 style="margin-top:10px">Next batch starts [DATE]</h2>
-          <p>[VENUE / ONLINE] · Fee: [YOUR FEE] · Limited seats</p>
+          <p>Offline in Alappuzha &amp; online · Courses from ₹499 · Max 15 per batch</p>
         </div>
         <div class="actions">
           <a class="btn btn-dark" data-wa href="#register">Register on WhatsApp</a>
@@ -464,9 +507,9 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
           <p>Fill this in and we'll open WhatsApp with your details ready to send. Nothing is stored on this website.</p>
           <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required placeholder="e.g. Fathima"></div>
           <div class="field"><label for="fCourse">Course</label><select id="fCourse" name="course">
-            <option>Smartphone &amp; internet basics</option><option>Online safety &amp; UPI</option><option>AI for daily life</option><option>Digital tools for small business</option><option>Office essentials</option><option>Freelancing starter</option><option>Not sure yet, please guide me</option></select></div>
+            <option>Smartphone &amp; internet basics</option><option>Online safety &amp; UPI</option><option>AI for daily life</option><option>Digital tools for small business</option><option>Office essentials</option><option>Freelancing starter</option><option>Digital Confidence bundle (₹2,499)</option><option>Shop Owner Pack (₹3,799)</option><option>Career Starter bundle (₹4,499)</option><option>₹99 taster class</option><option>Not sure yet, please guide me</option></select></div>
           <div class="field"><label for="fBatch">Preferred batch</label><select id="fBatch" name="batch">
-            <option>Weekday evening</option><option>Weekend</option><option>Online</option></select></div>
+            <option>Weekday evening</option><option>Saturday morning</option><option>Online (Sunday)</option></select></div>
           <div class="field"><label for="fLang">Class language</label><select id="fLang" name="lang"><option>Malayalam</option><option>English</option></select></div>
           <button class="btn btn-primary" type="submit">Send on WhatsApp <span aria-hidden="true">→</span></button>
           <p class="note" id="formNote" role="status"></p>
@@ -474,9 +517,9 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
         <div class="reveal d1">
           <div class="sec-head" style="margin-bottom:20px"><span class="label">Batch options</span><h3 style="font-size:26px">Pick a time that fits your day</h3></div>
           <div class="slots">
-            <div class="slot"><div><b>Weekday evening</b><br><span>[DAYS] · [TIME]</span></div><em>[SEATS] seats</em></div>
-            <div class="slot"><div><b>Weekend</b><br><span>[DAYS] · [TIME]</span></div><em>[SEATS] seats</em></div>
-            <div class="slot"><div><b>Online</b><br><span>[DAYS] · [TIME] · live on video call</span></div><em>[SEATS] seats</em></div>
+            <div class="slot"><div><b>Weekday evening</b><br><span>Two evenings a week · 6:30–8:30 pm</span></div><em>Max 15</em></div>
+            <div class="slot"><div><b>Saturday morning</b><br><span>10:00 am–12:00 pm · tasters too</span></div><em>Max 15</em></div>
+            <div class="slot"><div><b>Online</b><br><span>Sundays · live on video call</span></div><em>Max 15</em></div>
           </div>
           <p class="note">Venue: [VENUE ADDRESS], Alappuzha</p>
         </div>
@@ -491,6 +534,8 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
       <details class="reveal"><summary>Which language are classes in?</summary><p>Classes are in Malayalam and English, so every idea is explained clearly.</p></details>
       <details class="reveal"><summary>Do I need my own laptop?</summary><p>Most courses work on a smartphone. For office courses, a laptop helps. Ask us before you join.</p></details>
       <details class="reveal"><summary>What will I be able to do after a course?</summary><p>Real tasks on your own: pay safely online, use AI assistants, make a poster, manage documents. Our focus is the skill itself, practised in class until you are confident.</p></details>
+      <details class="reveal"><summary>How do I pay and reserve a seat?</summary><p>Pay ₹200 by UPI to hold your seat and the balance on day one. You get a receipt for every payment. A batch starts once 6 people have joined; if it doesn't, you move to the next batch or get a full refund.</p></details>
+      <details class="reveal"><summary>What if I miss a class or need to cancel?</summary><p>Join the same session in the next batch at no cost, if a seat is free. Cancel 48 hours before day one for a full refund, or move to a later batch once for free.</p></details>
       <details class="reveal"><summary>Do you guarantee a job?</summary><p>No. We teach practical skills that help in work and daily life, but we don't promise jobs or placements.</p></details>
     </div>
   </section>

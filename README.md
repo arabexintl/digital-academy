@@ -8,7 +8,8 @@ An initiative of Arabex International.
 
 ## Before announcing
 1. **WhatsApp / phone number:** set to +91 79945 14263 (`var WA_NUMBER = '917994514263'` in `index.html`). This one setting powers the floating WhatsApp button, the Register and Call buttons, and the enquiry form.
-2. Replace the text placeholders: `[DATE]`, `[VENUE / ONLINE]`, `[YOUR FEE]`, `[NO. OF SESSIONS]`, `[DAYS]`, `[TIME]`, `[SEATS]`, `[VENUE ADDRESS]`.
+2. Replace the last text placeholders: `[DATE]` (next batch start) and `[VENUE ADDRESS]`.
+3. Fees, batch times and policies are set from the course plan (taster ₹99, courses ₹499–₹2,499, bundles ₹2,499–₹4,499). Edit them in `index.html` if you change prices.
 
 ## Files
 - `index.html` — the whole page (styles and scripts inline)
