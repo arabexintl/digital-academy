@@ -208,6 +208,62 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 .wa-float:hover{transform:scale(1.06)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
 
+/* register popup */
+dialog.rg{border:0;padding:0;width:min(880px,calc(100% - 32px));max-height:calc(100dvh - 32px);border-radius:24px;box-shadow:0 40px 120px rgba(10,20,50,.35);overflow:hidden;background:#fff}
+dialog.rg::backdrop{background:rgba(12,22,48,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.rg[open]{animation:pop .28s cubic-bezier(.2,.8,.2,1)}
+dialog.rg[open]::backdrop{animation:fade .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes fade{from{opacity:0}}
+.rg-grid{display:grid;grid-template-columns:.9fr 1.1fr;max-height:calc(100dvh - 32px)}
+.rg-side{background:var(--navy);color:#C9D3EA;padding:36px 32px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:22px}
+.rg-side::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-130px;top:-130px;background:radial-gradient(circle,rgba(244,119,33,.4),transparent 65%)}
+.rg-side>*{position:relative}
+.rg-k{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#FFB27A}
+.rg-name{font:600 24px/1.25 var(--head);color:#fff;margin-top:6px}
+.rg-meta{font-size:14px;margin-top:6px}
+.rg-price{font:600 34px/1 var(--head);color:#fff;margin-top:16px}
+.rg-price s{font:400 15px var(--body);color:#9FB0D3;margin-left:8px}
+.rg-next{list-style:none;margin:0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:14px;font-size:14px;counter-reset:n}
+.rg-next li{display:flex;gap:12px;counter-increment:n}
+.rg-next li::before{content:counter(n);flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:600 12px/24px var(--head);text-align:center}
+.rg-side .rg-help{margin-top:auto;font-size:13px}
+.rg-side .rg-help a{color:#fff;font-weight:600}
+.rg-main{padding:36px 32px;overflow:auto}
+.rg-main h3{font-size:24px;font-weight:600}
+.rg-main>p{margin:6px 0 22px;color:var(--muted);font-size:15px}
+.rg-x{position:absolute;right:14px;top:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(16,36,81,.06);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rg-x:hover{background:rgba(16,36,81,.12)}
+.rg-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer;font-size:14px;font-weight:500;color:var(--ink);border:1px solid #CDD4E1;border-radius:999px;padding:9px 14px;min-height:42px;display:inline-flex;align-items:center;transition:all .15s}
+.chips input:checked+label{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips input:focus-visible+label{outline:2px solid var(--orange);outline-offset:2px}
+.fs{border:0;padding:0;margin:0 0 16px}
+.fs legend{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;padding:0}
+.rg-done{display:none;text-align:center;padding:24px 0}
+.rg-done .ok{width:64px;height:64px;border-radius:50%;background:#E7F6EE;margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
+.rg-done .ok svg{width:30px;height:30px;stroke:#167A50;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rg-done h3{margin-bottom:8px}
+.rg-done p{color:var(--muted);margin:0 0 20px}
+.rg.sent .rg-form{display:none}.rg.sent .rg-done{display:block}
+.seat{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.seat h3{font-size:22px;font-weight:600}
+.seat p{margin:0;color:var(--muted)}
+.seat ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.seat li::before{content:"\2713";color:#167A50;font-weight:700;margin-right:10px}
+@media (max-width:720px){
+  dialog.rg{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:22px 22px 0 0}
+  dialog.rg[open]{animation:sheet .3s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sheet{from{transform:translateY(40px);opacity:.4}}
+  .rg-grid{grid-template-columns:1fr;max-height:92dvh;overflow:auto}
+  .rg-side{padding:24px 22px 20px;gap:0}
+  .rg-side .rg-next,.rg-side .rg-help{display:none}
+  .rg-price{font-size:26px;margin-top:10px}
+  .rg-main{padding:24px 22px 28px;overflow:visible}
+  .rg-x{background:rgba(255,255,255,.14);color:#fff}
+}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 
@@ -244,12 +300,12 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       <a class="navlink" href="#fees">Fees</a>
       <a class="navlink" href="free/">Free guides</a>
       <a class="navlink" href="#faq">FAQ</a>
-      <a class="btn btn-primary" href="#register">Register</a>
+      <a class="btn btn-primary" href="#register" data-reg>Register</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </nav>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#courses">Courses</a><a href="#fees">Fees</a><a href="free/">Free guides</a><a href="#register">Batches &amp; registration</a><a href="#faq">FAQ</a>
+    <a href="#courses">Courses</a><a href="#fees">Fees</a><a href="free/">Free guides</a><a href="#register" data-reg>Register</a><a href="#faq">FAQ</a>
   </div>
 </header>
 
@@ -263,7 +319,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);font-size:14px;color
         <p class="lead">Short, hands-on courses that make your phone, the internet and AI work for you. Taught in Malayalam and English, in small batches.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#courses">Explore courses</a>
-          <a class="btn btn-line" href="#register">Join the next batch</a>
+          <a class="btn btn-line" href="#register" data-reg>Join the next batch</a>
         </div>
         <div class="trust">
           <span><svg viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4z"/></svg>Malayalam &amp; English</span>
@@ -294,12 +350,12 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);font-size:14px;color
         <p class="lead reveal">Every session is 2 hours, hands-on, on your own device. Beginners welcome.</p>
       </div>
       <div class="courses">
-        <article class="course reveal"><div class="c-top t1"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 2 sessions · 4 hrs</div><h3>Online safety &amp; UPI</h3><p>Pay safely, spot scam calls and links, and lock down WhatsApp.</p><div class="c-foot"><span class="price">₹499</span><a class="link" href="#register">Enrol</a></div></div></article>
-        <article class="course reveal"><div class="c-top t3"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 4 sessions · 8 hrs</div><h3>Smartphone &amp; internet basics</h3><p>Settings, Google, DigiLocker, bills and online forms, step by step.</p><div class="c-foot"><span class="price">₹999</span><a class="link" href="#register">Enrol</a></div></div></article>
-        <article class="course reveal"><div class="c-top t2"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 4 sessions · 8 hrs</div><h3>AI for daily life</h3><p>Use AI assistants in Malayalam and English for letters, study and work.</p><div class="c-foot"><span class="price">₹1,499</span><a class="link" href="#register">Enrol</a></div></div></article>
-        <article class="course reveal"><div class="c-top t1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 8 sessions · 16 hrs</div><h3>Office essentials</h3><p>Typing, documents, spreadsheets, PDFs and email for everyday work.</p><div class="c-foot"><span class="price">₹1,999</span><a class="link" href="#register">Enrol</a></div></div></article>
-        <article class="course reveal"><div class="c-top t3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 4 sessions · 8 hrs</div><h3>Freelancing starter</h3><p>How online work really works, a simple profile, and traps to avoid.</p><div class="c-foot"><span class="price">₹1,999</span><a class="link" href="#register">Enrol</a></div></div></article>
-        <article class="course reveal"><div class="c-top t2"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 5 sessions · 10 hrs</div><h3>Digital tools for small business</h3><p>Google Maps listing, WhatsApp Business and Canva posters for your shop.</p><div class="c-foot"><span class="price">₹2,499</span><a class="link" href="#register">Enrol</a></div></div></article>
+        <article class="course reveal"><div class="c-top t1"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 2 sessions · 4 hrs</div><h3>Online safety &amp; UPI</h3><p>Pay safely, spot scam calls and links, and lock down WhatsApp.</p><div class="c-foot"><span class="price">₹499</span><a class="link" href="#register" data-reg>Enrol</a></div></div></article>
+        <article class="course reveal"><div class="c-top t3"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 4 sessions · 8 hrs</div><h3>Smartphone &amp; internet basics</h3><p>Settings, Google, DigiLocker, bills and online forms, step by step.</p><div class="c-foot"><span class="price">₹999</span><a class="link" href="#register" data-reg>Enrol</a></div></div></article>
+        <article class="course reveal"><div class="c-top t2"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 4 sessions · 8 hrs</div><h3>AI for daily life</h3><p>Use AI assistants in Malayalam and English for letters, study and work.</p><div class="c-foot"><span class="price">₹1,499</span><a class="link" href="#register" data-reg>Enrol</a></div></div></article>
+        <article class="course reveal"><div class="c-top t1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 8 sessions · 16 hrs</div><h3>Office essentials</h3><p>Typing, documents, spreadsheets, PDFs and email for everyday work.</p><div class="c-foot"><span class="price">₹1,999</span><a class="link" href="#register" data-reg>Enrol</a></div></div></article>
+        <article class="course reveal"><div class="c-top t3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 4 sessions · 8 hrs</div><h3>Freelancing starter</h3><p>How online work really works, a simple profile, and traps to avoid.</p><div class="c-foot"><span class="price">₹1,999</span><a class="link" href="#register" data-reg>Enrol</a></div></div></article>
+        <article class="course reveal"><div class="c-top t2"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></div><div class="c-body"><div class="c-meta">Beginner · 5 sessions · 10 hrs</div><h3>Digital tools for small business</h3><p>Google Maps listing, WhatsApp Business and Canva posters for your shop.</p><div class="c-foot"><span class="price">₹2,499</span><a class="link" href="#register" data-reg>Enrol</a></div></div></article>
       </div>
     </div>
   </section>
@@ -326,9 +382,9 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);font-size:14px;color
         <p class="lead reveal">Single courses from ₹499. Bundles group the courses that work best together.</p>
       </div>
       <div class="plans">
-        <div class="plan reveal"><h3>Shop Owner Pack</h3><div class="who">For shops and home businesses</div><div class="amt">₹3,799<s>₹4,497</s></div><div class="save">Save ₹698 · 11 sessions</div><ul><li>Online safety &amp; UPI</li><li>AI for daily life</li><li>Digital tools for small business</li></ul><a class="btn btn-line" href="#register">Choose plan</a></div>
-        <div class="plan pop reveal"><span class="badge">Most popular</span><h3>Digital Confidence</h3><div class="who">For everyone starting out</div><div class="amt">₹2,499<s>₹2,997</s></div><div class="save">Save ₹498 · 10 sessions</div><ul><li>Smartphone &amp; internet basics</li><li>Online safety &amp; UPI</li><li>AI for daily life</li></ul><a class="btn btn-primary" href="#register">Choose plan</a></div>
-        <div class="plan reveal"><h3>Career Starter</h3><div class="who">For students and job seekers</div><div class="amt">₹4,499<s>₹5,497</s></div><div class="save">Save ₹998 · 16 sessions</div><ul><li>AI for daily life</li><li>Office essentials</li><li>Freelancing starter</li></ul><a class="btn btn-line" href="#register">Choose plan</a></div>
+        <div class="plan reveal"><h3>Shop Owner Pack</h3><div class="who">For shops and home businesses</div><div class="amt">₹3,799<s>₹4,497</s></div><div class="save">Save ₹698 · 11 sessions</div><ul><li>Online safety &amp; UPI</li><li>AI for daily life</li><li>Digital tools for small business</li></ul><a class="btn btn-line" href="#register" data-reg>Choose plan</a></div>
+        <div class="plan pop reveal"><span class="badge">Most popular</span><h3>Digital Confidence</h3><div class="who">For everyone starting out</div><div class="amt">₹2,499<s>₹2,997</s></div><div class="save">Save ₹498 · 10 sessions</div><ul><li>Smartphone &amp; internet basics</li><li>Online safety &amp; UPI</li><li>AI for daily life</li></ul><a class="btn btn-primary" href="#register" data-reg>Choose plan</a></div>
+        <div class="plan reveal"><h3>Career Starter</h3><div class="who">For students and job seekers</div><div class="amt">₹4,499<s>₹5,497</s></div><div class="save">Save ₹998 · 16 sessions</div><ul><li>AI for daily life</li><li>Office essentials</li><li>Freelancing starter</li></ul><a class="btn btn-line" href="#register" data-reg>Choose plan</a></div>
       </div>
       <div class="extras">
         <div class="extra reveal"><b>Try first for ₹99</b><p>A 90-minute Saturday taster. The ₹99 comes off your course fee if you join within 7 days.</p></div>
@@ -369,20 +425,12 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);font-size:14px;color
         </div>
         <p class="note reveal">Venue: [VENUE ADDRESS], Alappuzha · Call or WhatsApp <a class="link" data-tel href="#register">+91 79945 14263</a></p>
       </div>
-      <form class="card reveal" id="enquiry" novalidate>
-        <h3>Reserve your seat</h3>
-        <p>We'll open WhatsApp with your details ready to send. Nothing is stored on this website.</p>
-        <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required placeholder="e.g. Fathima"></div>
-        <div class="field"><label for="fCourse">Course or plan</label><select id="fCourse" name="course">
-          <option>Digital Confidence bundle (₹2,499)</option><option>Shop Owner Pack (₹3,799)</option><option>Career Starter bundle (₹4,499)</option>
-          <option>Online safety &amp; UPI (₹499)</option><option>Smartphone &amp; internet basics (₹999)</option><option>AI for daily life (₹1,499)</option><option>Office essentials (₹1,999)</option><option>Freelancing starter (₹1,999)</option><option>Digital tools for small business (₹2,499)</option><option>₹99 taster class</option><option>Not sure yet, please guide me</option></select></div>
-        <div class="two">
-          <div class="field"><label for="fBatch">Batch</label><select id="fBatch" name="batch"><option>Weekday evening</option><option>Saturday morning</option><option>Online (Sunday)</option></select></div>
-          <div class="field"><label for="fLang">Language</label><select id="fLang" name="lang"><option>Malayalam</option><option>English</option></select></div>
-        </div>
-        <button class="btn btn-accent" type="submit">Send on WhatsApp</button>
-        <p class="note" id="formNote" role="status"></p>
-      </form>
+      <div class="seat reveal">
+        <h3>Reserve your seat in 1 minute</h3>
+        <p>Pick your course, batch and language. We'll confirm on WhatsApp.</p>
+        <ul><li>₹200 holds your seat, balance on day one</li><li>Full refund up to 48 hours before</li><li>Free move to a later batch, once</li></ul>
+        <button class="btn btn-accent" type="button" data-reg>Reserve your seat</button>
+      </div>
     </div>
   </section>
 
@@ -409,6 +457,42 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);font-size:14px;color
   </section>
 </main>
 
+<dialog class="rg" id="rg" aria-labelledby="rgTitle">
+  <button class="rg-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="rg-grid">
+    <aside class="rg-side">
+      <div><div class="rg-k">You're joining</div><div class="rg-name" id="rgName">Digital Confidence bundle</div><div class="rg-meta" id="rgMeta">3 courses · 10 sessions</div><div class="rg-price" id="rgPrice">₹2,499</div></div>
+      <ol class="rg-next"><li>Send your details on WhatsApp</li><li>We confirm your batch and share the UPI details</li><li>Pay ₹200 to hold your seat, the rest on day one</li></ol>
+      <div class="rg-help">Prefer to talk? Call <a data-tel href="#register">+91 79945 14263</a></div>
+    </aside>
+    <div class="rg-main">
+      <form class="rg-form" id="enquiry" novalidate>
+        <h3 id="rgTitle">Reserve your seat</h3>
+        <p>Takes a minute. Nothing is stored on this website.</p>
+        <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required placeholder="e.g. Fathima"></div>
+        <div class="field"><label for="fCourse">Course or plan</label><select id="fCourse" name="course"><option>Digital Confidence bundle</option><option>Shop Owner Pack</option><option>Career Starter bundle</option><option>Online safety &amp; UPI</option><option>Smartphone &amp; internet basics</option><option>AI for daily life</option><option>Office essentials</option><option>Freelancing starter</option><option>Digital tools for small business</option><option>Taster class</option><option>Not sure yet, please guide me</option></select></div>
+        <fieldset class="fs"><legend>Batch</legend><div class="chips">
+          <input type="radio" name="batch" id="b1" value="Weekday evening" checked><label for="b1">Weekday evening</label>
+          <input type="radio" name="batch" id="b2" value="Saturday morning"><label for="b2">Saturday morning</label>
+          <input type="radio" name="batch" id="b3" value="Online (Sunday)"><label for="b3">Online, Sunday</label>
+        </div></fieldset>
+        <fieldset class="fs"><legend>Class language</legend><div class="chips">
+          <input type="radio" name="lang" id="l1" value="Malayalam" checked><label for="l1">Malayalam</label>
+          <input type="radio" name="lang" id="l2" value="English"><label for="l2">English</label>
+        </div></fieldset>
+        <button class="btn btn-accent" type="submit" style="width:100%">Continue on WhatsApp</button>
+        <p class="note" id="formNote" role="status"></p>
+      </form>
+      <div class="rg-done" role="status">
+        <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+        <h3>Almost done</h3>
+        <p>WhatsApp has opened with your details. Just tap send, and we'll confirm your seat.</p>
+        <a class="btn btn-line" id="rgAgain" href="#register" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <a class="wa-float" data-wa href="#register" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7-2.1c1.8 1 3.9 1.5 6 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.100 16 5.1s10.6 4.7 10.6 10.5S21.8 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.500-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg></a>
 
 <footer>
@@ -431,15 +515,57 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);font-size:14px;color
   document.querySelectorAll('[data-tel]').forEach(function(a){ if (hasNum) a.href='tel:+'+WA_NUMBER; });
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  var form = document.getElementById('enquiry'), note = document.getElementById('formNote');
+  var COURSES = {
+    'Digital Confidence bundle':['3 courses · 10 sessions','₹2,499','₹2,997'],
+    'Shop Owner Pack':['3 courses · 11 sessions','₹3,799','₹4,497'],
+    'Career Starter bundle':['3 courses · 16 sessions','₹4,499','₹5,497'],
+    'Online safety & UPI':['2 sessions · 4 hours','₹499',''],
+    'Smartphone & internet basics':['4 sessions · 8 hours','₹999',''],
+    'AI for daily life':['4 sessions · 8 hours','₹1,499',''],
+    'Office essentials':['8 sessions · 16 hours','₹1,999',''],
+    'Freelancing starter':['4 sessions · 8 hours','₹1,999',''],
+    'Digital tools for small business':['5 sessions · 10 hours','₹2,499',''],
+    'Taster class':['90 minutes · Saturday','₹99','adjusted in your fee'],
+    'Not sure yet, please guide me':['We will suggest the right course','',''] };
+  var dlg = document.getElementById('rg'), form = document.getElementById('enquiry'), note = document.getElementById('formNote'), sel = document.getElementById('fCourse');
+  function paint(){
+    var c = COURSES[sel.value] || ['','',''];
+    document.getElementById('rgName').textContent = sel.value;
+    document.getElementById('rgMeta').textContent = c[0];
+    var pr = document.getElementById('rgPrice'); pr.textContent = c[1];
+    if (c[2]){ var x = document.createElement('s'); x.textContent = c[2]; pr.appendChild(x); }
+  }
+  sel.addEventListener('change', paint);
+  function openReg(name){
+    if (name){ for (var i = 0; i < sel.options.length; i++){ if (sel.options[i].text.indexOf(name) === 0){ sel.selectedIndex = i; break; } } }
+    dlg.classList.remove('sent'); note.textContent = ''; paint();
+    if (typeof dlg.showModal === 'function'){ dlg.showModal(); document.body.style.overflow = 'hidden'; setTimeout(function(){ form.name.focus(); }, 60); }
+    else { location.hash = '#register'; }
+  }
+  document.querySelectorAll('[data-reg]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.preventDefault();
+      var card = b.closest('.plan') || b.closest('.course');
+      var name = card ? card.querySelector('h3').textContent.trim() : '';
+      if (name === 'Digital Confidence' || name === 'Career Starter') name += ' bundle';
+      var mm = document.getElementById('mobileMenu'); if (mm) mm.classList.remove('open');
+      openReg(name);
+    });
+  });
+  function closeReg(){ dlg.close(); }
+  dlg.addEventListener('close', function(){ document.body.style.overflow = ''; });
+  dlg.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', closeReg); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) closeReg(); });
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var name = form.name.value.trim();
     if (!name){ note.textContent = 'Please enter your name.'; form.name.focus(); return; }
-    var msg = 'Hi Arabex Digital Academy,\nName: '+name+'\nCourse: '+form.course.value+'\nBatch: '+form.batch.value+'\nLanguage: '+form.lang.value+'\nPlease share the details.';
+    var msg = 'Hi Arabex Digital Academy,\nName: '+name+'\nCourse: '+sel.value+'\nBatch: '+form.batch.value+'\nLanguage: '+form.lang.value+'\nPlease confirm my seat.';
     if (!hasNum){ note.textContent = 'Please call or message us directly.'; return; }
-    window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg), '_blank', 'noopener');
-    note.textContent = 'Opening WhatsApp…';
+    var url = 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg);
+    document.getElementById('rgAgain').href = url;
+    window.open(url, '_blank', 'noopener');
+    dlg.classList.add('sent');
   });
 
   var mb = document.getElementById('menuBtn'), mm = document.getElementById('mobileMenu');
@@ -448,15 +574,6 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 
   var hdr = document.getElementById('hdr');
   addEventListener('scroll', function(){ hdr.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
-
-  // "Choose plan" and "Enrol" pre-select that option in the form
-  var sel = document.getElementById('fCourse');
-  document.querySelectorAll('.plan .btn, .course .link').forEach(function(b){
-    b.addEventListener('click', function(){
-      var t = (b.closest('.plan') || b.closest('.course')).querySelector('h3').textContent.trim();
-      for (var i = 0; i < sel.options.length; i++){ if (sel.options[i].text.indexOf(t) === 0){ sel.selectedIndex = i; break; } }
-    });
-  });
 
   var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(n){ io.observe(n); });
