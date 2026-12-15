@@ -59,7 +59,7 @@ nav a:hover{color:var(--text)}
 .btn-ghost{color:var(--text);border:1px solid rgba(16,36,81,.25);background:#fff}
 .btn-ghost:hover{border-color:var(--cyan);box-shadow:0 0 24px rgba(31,111,209,.18)}
 nav .btn{padding:11px 18px;font-size:15px;color:#0A1024}
-@media (max-width:760px){nav .navlink{display:none}}
+@media (max-width:1020px){nav .navlink{display:none}}
 
 /* hero */
 .hero{min-height:calc(100vh - 72px);display:flex;align-items:center;padding:72px 0 96px;position:relative;overflow:hidden}
@@ -207,8 +207,8 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
 .mobile-menu{display:none;flex-direction:column;padding:8px 24px 20px;border-top:1px solid var(--line)}
 .mobile-menu a{padding:14px 4px;text-decoration:none;color:var(--text);font-weight:500;border-bottom:1px solid var(--line)}
 .mobile-menu.open{display:flex}
-@media (max-width:760px){.menu-btn{display:inline-flex}}
-@media (min-width:761px){.mobile-menu{display:none!important}}
+@media (max-width:1020px){.menu-btn{display:inline-flex}}
+@media (min-width:1021px){.mobile-menu{display:none!important}}
 .out{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px;font-size:14px;color:#33415E}
 .out li.t::before{content:none}
 .out li::before{content:"\203A";color:var(--orange);font-weight:700;margin-right:8px}
@@ -235,6 +235,19 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
 @keyframes ping{to{transform:scale(1.6);opacity:0}}
 .wa-float svg{width:32px;height:32px;fill:#fff}
 
+/* free guides */
+.fg{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.fgc{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(16,36,81,.06);text-decoration:none;transition:transform .3s,box-shadow .3s}
+.fgc:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(16,36,81,.12)}
+.fgc .th{height:200px;overflow:hidden;padding:20px 20px 0;background:linear-gradient(160deg,#E9EEF8,#F7F9FD)}
+.fgc img{width:100%;height:auto;display:block;border-radius:10px 10px 0 0;box-shadow:0 10px 30px rgba(16,36,81,.18);transition:transform .5s}
+.fgc:hover img{transform:translateY(-12px)}
+.fgc .tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px}
+.fgc .tx b{font:700 19px/1.25 var(--head)}
+.fgc .tx span{color:var(--muted);font-size:15px}
+.fgc .tx em{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--cyan)}
+.free-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px}
+.free-head .sec-head{margin-bottom:0}
 /* reveal */
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -262,6 +275,7 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
     </a>
     <nav aria-label="Main">
       <a class="navlink" href="#modules">Courses</a>
+      <a class="navlink" href="free/">Free guides</a>
       <a class="navlink" href="#who">Who it's for</a>
       <a class="navlink" href="#how">How it works</a>
       <a class="navlink" href="#faq">FAQ</a>
@@ -270,7 +284,7 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
     </nav>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#modules">Courses</a><a href="#who">Who it's for</a><a href="#how">How it works</a><a href="#register">Batches &amp; registration</a><a href="#faq">FAQ</a>
+    <a href="#modules">Courses</a><a href="free/">Free guides</a><a href="#who">Who it's for</a><a href="#how">How it works</a><a href="#register">Batches &amp; registration</a><a href="#faq">FAQ</a>
   </div>
 </header>
 
@@ -348,6 +362,24 @@ footer{padding:56px 0 40px;color:#C3CCE0;background:#0B1A3D}
           <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
           <h3>Freelancing starter</h3><p>How online work really works, building a simple profile and avoiding common traps.</p>
           <div class="tags"><span>[NO. OF SESSIONS]</span></div><ul class="out"><li class="t">YOU WILL BE ABLE TO</li><li>Create a clear online work profile</li><li>Spot fake job and task offers</li></ul><div class="bar"><b style="--w:45%"></b></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="free" style="padding-top:40px">
+    <div class="wrap">
+      <div class="free-head">
+        <div class="sec-head">
+          <span class="label reveal">Free guides</span>
+          <h2 class="reveal d1">Start learning today, <span class="grad">for free</span></h2>
+          <p class="reveal d2">Printable guides in English and Malayalam. Download, use and share them with your family. No sign-up needed.</p>
+        </div>
+        <a class="btn btn-ghost reveal d2" href="free/">See all 5 free guides <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="fg">
+        <a class="fgc reveal" href="free/scam-checklist.pdf"><div class="th"><img src="free/scam-checklist-preview.jpg" alt="" loading="lazy" width="480" height="679"></div><div class="tx"><em>ONLINE SAFETY · PDF</em><b>Is this a scam? 10 warning signs</b><span>Check before you reply, click or pay.</span></div></a>
+        <a class="fgc reveal d1" href="free/ai-prompts-malayalam.pdf"><div class="th"><img src="free/ai-prompts-malayalam-preview.jpg" alt="" loading="lazy" width="480" height="679"></div><div class="tx"><em>AI · PDF</em><b>20 AI prompts in Malayalam</b><span>Ready to copy for home, studies, jobs and business.</span></div></a>
+        <a class="fgc reveal d2" href="free/upi-safety-card.pdf"><div class="th"><img src="free/upi-safety-card-preview.jpg" alt="" loading="lazy" width="480" height="679"></div><div class="tx"><em>UPI SAFETY · PDF</em><b>UPI safety: 5 golden rules</b><span>The simplest way to stop UPI fraud. Share it with your parents.</span></div></a>
       </div>
     </div>
   </section>
