@@ -18,12 +18,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Arabex Digital Academy","slogan":"Digital skills for everyone","url":"https://arabexinternational.com/digital-academy/","logo":"https://arabexinternational.com/digital-academy/assets/apple-touch-icon.png","telephone":"+91-7994514263","parentOrganization":{"@type":"Organization","name":"Arabex International","url":"https://arabexinternational.com"},"availableLanguage":["ml","en"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Poppins:wght@600&family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#102451; --navy-2:#1B3368; --ink:#0F1B3D; --text:#33415E; --muted:#5B6782;
   --line:#E4E8F0; --soft:#F6F8FB; --orange:#F47721; --orange-ink:#B4500B; --orange-soft:#FFF3EA;
-  --head:Poppins,system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --radius:16px;
+  --head:'Plus Jakarta Sans',system-ui,sans-serif; --logo:Poppins,system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --radius:16px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -32,7 +32,7 @@ a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--head);color:var(--ink);margin:0;letter-spacing:-.02em}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;font-weight:600}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;font-weight:700;letter-spacing:-.03em}
 .eyebrow{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink)}
 .lead{font-size:18px;color:var(--muted);margin:0}
 .ml{font-family:'Noto Sans Malayalam',sans-serif}
@@ -58,8 +58,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdro
 header.scrolled{border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand small{display:block;font:600 10.5px var(--head);letter-spacing:.2em;color:var(--orange-ink)}
-.brand b{display:block;font:600 18px/1.1 var(--head);color:var(--ink)}
+.brand small{display:block;font:600 10.5px var(--logo);letter-spacing:.2em;color:var(--orange-ink)}
+.brand b{display:block;font:600 18px/1.1 var(--logo);color:var(--ink)}
 nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
 nav .navlink{text-decoration:none;color:var(--text)}
 nav .navlink:hover{color:var(--ink)}
@@ -75,7 +75,7 @@ nav .btn{min-height:42px;padding:9px 18px}
 /* hero */
 .hero{padding:72px 0 88px;background:linear-gradient(180deg,#F7F9FC 0%,#fff 100%)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-.hero h1{font-size:clamp(40px,5.6vw,64px);line-height:1.05;font-weight:600;letter-spacing:-.035em}
+.hero h1{font-size:clamp(40px,5.6vw,66px);line-height:1.04;font-weight:700;letter-spacing:-.04em}
 .hero h1 em{font-style:normal;color:var(--orange)}
 .hero .ml{font-size:18px;font-weight:600;color:var(--orange-ink);margin:18px 0 0}
 .hero .lead{margin-top:16px;max-width:520px}
@@ -314,7 +314,7 @@ dialog.rg[open]::backdrop{animation:fade .28s ease}
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow">Arabex Digital Academy · Live online classes</div>
-        <h1 style="margin-top:16px">Digital skills<br>for <em>everyone</em>.</h1>
+        <h1 style="margin-top:16px">Digital skills<br>for <em>everyone</em></h1>
         <p class="ml" lang="ml">സാധാരണക്കാർക്കുള്ള ഡിജിറ്റൽ പഠനം</p>
         <p class="lead">Short, hands-on courses that make your phone, the internet and AI work for you. Live online classes in Malayalam and English, in small batches.</p>
         <div class="actions">
