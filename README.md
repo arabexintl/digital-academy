@@ -6,10 +6,11 @@ An initiative of Arabex International.
 - Live URL (planned): https://arabexinternational.com/digital-academy/
 - Single static page: `index.html` (no build step). Upload it into a `digital-academy/` folder on the main site, or serve it with GitHub Pages.
 
-## Before announcing
-1. **WhatsApp / phone number:** set to +91 79945 14263 (`var WA_NUMBER = '917994514263'` in `index.html`). This one setting powers the floating WhatsApp button, the Register and Call buttons, and the enquiry form.
-2. Replace the last text placeholder: `[DATE]` (next batch start).
-3. Fees, batch times and policies are set from the course plan (taster ₹99, courses ₹499–₹2,499, bundles ₹2,499–₹4,499). Edit them in `index.html` if you change prices.
+## Current stage
+The page is a "coming soon" introduction: the academy's purpose, the topics it will teach, how it teaches, free guides, and a "Get updates" WhatsApp popup.
+No course details, fees, sessions or dates are shown yet. Each class will be announced with its details when it is planned.
+
+WhatsApp number setting: `var WA_NUMBER = '917994514263'` in `index.html`.
 
 ## Files
 - `index.html` — the whole page (styles and scripts inline)
