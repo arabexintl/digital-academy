@@ -14,12 +14,13 @@ WhatsApp number setting: `var WA_NUMBER = '917994514263'` in `index.html`.
 
 ## Files
 - `index.html` — the whole page (styles and scripts inline)
+- `ml/index.html` — the same page in Malayalam. The two pages link to each other in the bar at the top. When text changes in `index.html`, change it here too, including the WhatsApp number setting
 - `assets/og-image.png` — preview image when the link is shared on WhatsApp/Facebook
 - `assets/apple-touch-icon.png` — icon when saved to a phone home screen
 
 - `free/` — free guides section: `free/index.html` (Free resources page), 5 PDF guides, preview images and 2 phone-size share images
 
-Upload everything (`index.html`, `assets/`, `free/`) together into `digital-academy/`.
+Upload everything (`index.html`, `ml/`, `assets/`, `free/`) together into `digital-academy/`.
 
 ## Free guides
 | Guide | File | Leads to course |

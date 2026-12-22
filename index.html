@@ -12,6 +12,9 @@
 <meta property="og:image" content="https://arabexinternational.com/digital-academy/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://arabexinternational.com/digital-academy/">
+<link rel="alternate" hreflang="en" href="https://arabexinternational.com/digital-academy/">
+<link rel="alternate" hreflang="ml" href="https://arabexinternational.com/digital-academy/ml/">
+<link rel="alternate" hreflang="x-default" href="https://arabexinternational.com/digital-academy/">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -52,6 +55,13 @@ section{padding:96px 0}
 .btn-line:hover{border-color:var(--navy)}
 .link{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(16,36,81,.25)}
 .link:hover{border-color:var(--navy)}
+
+/* language switch */
+.langbar{background:var(--soft);border-bottom:1px solid var(--line)}
+.langbar .wrap{display:flex;justify-content:flex-end;gap:4px}
+.langbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+.langbar a:hover{color:var(--ink)}
+.langbar a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--orange)}
 
 /* header */
 header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
@@ -293,6 +303,8 @@ dialog.rg[open]::backdrop{animation:fade .28s ease}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<div class="langbar"><div class="wrap" role="navigation" aria-label="Language"><a href="./" lang="en" aria-current="page">English</a><a class="ml" href="ml/" lang="ml" hreflang="ml">മലയാളം</a></div></div>
 
 <header id="hdr">
   <div class="wrap nav">
