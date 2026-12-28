@@ -3,7 +3,7 @@
 Landing page for **Arabex Digital Academy** — *Digital skills for everyone*.
 An initiative of Arabex International.
 
-- Live URL (planned): https://arabexinternational.com/digital-academy/
+- Live URL: https://arabexinternational.com/digital-academy/
 - Single static page: `index.html` (no build step). Upload it into a `digital-academy/` folder on the main site, or serve it with GitHub Pages.
 
 ## Current stage
